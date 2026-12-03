@@ -70,7 +70,6 @@
       font-weight: 700;
     }
 
-    /* 카메라 뷰어 스테이지 */
     .viewer-box {
       position: relative;
       width: 100%;
@@ -106,13 +105,9 @@
       display: none !important;
     }
 
-    /* 거북목 감지 시 화면 전체 어두워짐(Dimming) 오버레이 */
     .dim-overlay {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
+      inset: 0;
       width: 100vw;
       height: 100vh;
       background: rgba(0, 0, 0, 0);
@@ -126,11 +121,11 @@
       transition: opacity 0.3s ease, background 0.3s ease;
     }
     .dim-overlay.warn {
-      background: rgba(0, 0, 0, 0.5);
+      background: rgba(0, 0, 0, 0.45);
       opacity: 1;
     }
     .dim-overlay.bad {
-      background: rgba(0, 0, 0, 0.88);
+      background: rgba(0, 0, 0, 0.86);
       opacity: 1;
     }
     .dim-card {
@@ -159,7 +154,6 @@
       color: #e2e8f0;
     }
 
-    /* 상태바 & 알림 */
     .status-bar {
       display: flex;
       align-items: center;
@@ -205,7 +199,6 @@
     }
     .msg-box.show { display: block; }
 
-    /* 카메라 선택 */
     .cam-row {
       display: none;
       align-items: center;
@@ -228,7 +221,6 @@
     }
     select { flex: 1; }
 
-    /* 버튼 그룹 */
     .btn-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -264,7 +256,6 @@
       border: 1px solid rgba(74, 222, 128, 0.45);
     }
 
-    /* 패널 박스 */
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
@@ -345,7 +336,6 @@
 </head>
 <body>
 
-  <!-- 고개 숙임 감지 시 화면 어두워짐 경고창 -->
   <div id="dimOverlay" class="dim-overlay">
     <div class="dim-card">
       <div id="dimTitle" class="dim-title">⚠️ 거북목 자세 감지!</div>
@@ -359,7 +349,7 @@
         <span class="brand-dot"></span>
         <span>FocusGuard AI</span>
       </div>
-      <span class="badge">비전 트래커 활성</span>
+      <span class="badge">모션·비전 트래커 활성</span>
     </header>
 
     <div class="viewer-box">
@@ -367,7 +357,7 @@
       <div id="coverScreen" class="cover-screen">
         <div style="font-size: 32px;">📷</div>
         <div style="font-size: 14px; font-weight: 700;">아래 [자세 감지 시작하기] 버튼을 눌러주세요</div>
-        <div style="font-size: 12px; color: var(--muted);">고개를 숙이면 화면이 자동으로 어두워지며 자세를 교정합니다</div>
+        <div style="font-size: 12px; color: var(--muted);">바른 자세로 앉은 뒤 [바른 자세 영점]을 누르면 정확도가 더욱 높아집니다</div>
       </div>
     </div>
 
@@ -437,7 +427,6 @@
     </div>
   </div>
 
-  <!-- 숨김 비디오 요소 (카메라 수신 및 PiP 출력용) -->
   <video id="camVideo" playsinline webkit-playsinline muted autoplay style="display:none;"></video>
   <video id="pipVideo" playsinline webkit-playsinline muted autoplay style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;"></video>
 
@@ -478,8 +467,9 @@
       let pipStream = null;
       let pipMode = 'dashboard';
 
+      let baseHeadY = null;
       let baseRatio = null;
-      let currRatio = 0.42;
+      let currRatio = 0.85;
       let score = 100;
       let state = 'good';
       let badCount = 0;
@@ -489,7 +479,8 @@
       let prevTime = Date.now();
 
       let headX = 0.5;
-      let headY = 0.34;
+      let headY = 0.35;
+      let prevFrameGray = null;
 
       function showNotice(text) {
         msgBox.textContent = text;
@@ -527,6 +518,7 @@
         } catch (e) {}
       }
 
+      // 배경 색상에 영향을 받지 않도록 [움직임 차분 + 상단 피부톤 + 상단 어두운 머리카락 윤곽] 결합 추적
       function trackFacePosition() {
         if (camVideo.videoWidth === 0) return;
         scanCtx.save();
@@ -535,48 +527,91 @@
         scanCtx.restore();
 
         const data = scanCtx.getImageData(0, 0, 80, 50).data;
+        const currGray = new Float32Array(80 * 50);
+
         let sx = 0, sy = 0, sw = 0;
 
-        for (let y = 4; y < 40; y++) {
-          for (let x = 14; x < 66; x++) {
-            const i = (y * 80 + x) * 4;
+        for (let y = 3; y < 44; y++) {
+          for (let x = 15; x < 65; x++) {
+            const pIdx = y * 80 + x;
+            const i = pIdx * 4;
             const r = data[i], g = data[i + 1], b = data[i + 2];
-            const skin = r > 70 && g > 40 && b > 25 && r > g && r > b && (r - g) > 10;
-            const weight = skin ? 3.5 : 0.1;
-            sx += x * weight;
-            sy += y * weight;
-            sw += weight;
+            const gray = 0.299 * r + 0.587 * g + 0.114 * b;
+            currGray[pIdx] = gray;
+
+            // 1. 프레임 간 움직임 감지 (배경은 움직이지 않으므로 가중치 0)
+            let motion = 0;
+            if (prevFrameGray) {
+              const diff = Math.abs(gray - prevFrameGray[pIdx]);
+              if (diff > 10) motion = Math.min(8.0, diff * 0.25);
+            }
+
+            // 2. 엄격한 얼굴 피부톤 조건 (밝은 벽지 오인식 방지)
+            const isFaceSkin = (
+              r > 85 && g > 45 && b > 30 &&
+              r > g * 1.08 && g > b * 1.05 &&
+              (r - b) > 22 && (r - b) < 135
+            );
+
+            // 3. 상단 머리카락(어두운 영역) 가중치
+            const isHairTop = (y < 26 && gray < 65);
+
+            // 중앙 가중치
+            const centerX = 1 - Math.abs(x - 40) / 30;
+            let weight = 0;
+
+            if (motion > 0) {
+              weight += motion * (isFaceSkin ? 2.5 : 1.2) * centerX;
+            }
+            if (isFaceSkin) {
+              weight += 1.6 * centerX;
+            } else if (isHairTop) {
+              weight += 0.7 * centerX;
+            }
+
+            if (weight > 0) {
+              sx += x * weight;
+              sy += y * weight;
+              sw += weight;
+            }
           }
         }
 
-        if (sw > 0) {
+        prevFrameGray = currGray;
+
+        if (sw > 2.0) {
           const nx = (sx / sw) / 80;
-          const ny = Math.min(0.62, Math.max(0.15, (sy / sw) / 50));
-          headX += (nx - headX) * 0.28;
-          headY += (ny - headY) * 0.28;
+          const ny = Math.min(0.76, Math.max(0.14, (sy / sw) / 50));
+          headX += (nx - headX) * 0.35;
+          headY += (ny - headY) * 0.35;
         }
 
-        const shoulderY = Math.min(0.88, headY + 0.34);
+        // 어깨선은 하단 기준점(0.78)과 연동하여 고개 숙임(headY 하강)을 민감하게 반영
+        const shoulderY = Math.max(headY + 0.08, Math.min(0.88, 0.52 + headY * 0.42));
         const shoulderW = 0.34;
-        currRatio = Math.max(0.05, shoulderY - headY) / shoulderW;
+        currRatio = Math.max(0.08, shoulderY - headY) / shoulderW;
 
         if (baseRatio === null) {
           baseRatio = currRatio;
+          baseHeadY = headY;
         }
 
-        const drop = (baseRatio - currRatio) / baseRatio;
-        score = Math.round(Math.max(15, Math.min(100, 100 - Math.max(0, drop * 240))));
+        const ratioDrop = (baseRatio - currRatio) / baseRatio;
+        const headDrop = Math.max(0, headY - baseHeadY);
+        const combinedDrop = Math.max(ratioDrop, headDrop * 1.85);
 
-        if (drop > 0.13) {
+        score = Math.round(Math.max(10, Math.min(100, 100 - Math.max(0, combinedDrop * 260))));
+
+        if (combinedDrop > 0.12 || score < 72) {
           badCount++;
-          state = badCount > 10 ? 'bad' : 'warn';
-          if (badCount === 12 && Date.now() - lastBeep > 5000) {
+          state = badCount > 8 ? 'bad' : 'warn';
+          if (badCount === 10 && Date.now() - lastBeep > 5000) {
             warnTotal++;
             lastBeep = Date.now();
             statWarn.textContent = warnTotal + '회';
             beepSound();
           }
-        } else if (drop > 0.07) {
+        } else if (combinedDrop > 0.06 || score < 85) {
           badCount = Math.max(0, badCount - 1);
           state = 'warn';
         } else {
@@ -609,14 +644,14 @@
         const ny = headY * h;
         const lx = Math.max(0.18, headX - 0.17) * w;
         const rx = Math.min(0.82, headX + 0.17) * w;
-        const sy = Math.min(0.88, headY + 0.34) * h;
+        const sy = Math.max(headY + 0.08, Math.min(0.88, 0.52 + headY * 0.42)) * h;
         const mx = (lx + rx) / 2;
 
         const color = state === 'bad' ? '#ef4444' : (state === 'warn' ? '#f59e0b' : '#4ade80');
 
         target.save();
-        if (baseRatio !== null) {
-          const targetY = sy - baseRatio * (rx - lx);
+        if (baseHeadY !== null) {
+          const targetY = baseHeadY * h;
           target.strokeStyle = 'rgba(56, 189, 248, 0.85)';
           target.lineWidth = 2;
           target.setLineDash([6, 6]);
@@ -656,11 +691,11 @@
           target.stroke();
         });
 
-        target.fillStyle = 'rgba(6, 9, 17, 0.8)';
-        target.fillRect(w - 170, h - 34, 160, 24);
+        target.fillStyle = 'rgba(6, 9, 17, 0.82)';
+        target.fillRect(w - 172, h - 34, 162, 24);
         target.fillStyle = color;
         target.font = 'bold 12px monospace';
-        target.fillText('POSTURE ' + score + '% · R:' + currRatio.toFixed(2), w - 162, h - 18);
+        target.fillText('POSTURE ' + score + '% · R:' + currRatio.toFixed(2), w - 164, h - 18);
         target.restore();
       }
 
@@ -791,6 +826,10 @@
           camVideo.srcObject = stream;
           await camVideo.play();
 
+          baseRatio = null;
+          baseHeadY = null;
+          prevFrameGray = null;
+
           coverScreen.classList.add('hidden');
           document.getElementById('btnStart').textContent = '🔄 카메라 다시 연결';
 
@@ -840,6 +879,7 @@
 
       document.getElementById('btnCalibrate').addEventListener('click', function () {
         baseRatio = currRatio;
+        baseHeadY = headY;
         badCount = 0;
         state = 'good';
         dimOverlay.className = 'dim-overlay';
