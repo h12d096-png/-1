@@ -69,7 +69,6 @@
       border: 1px solid rgba(56, 189, 248, 0.35);
       font-weight: 700;
     }
-
     .viewer-box {
       position: relative;
       width: 100%;
@@ -101,10 +100,7 @@
       gap: 10px;
       z-index: 10;
     }
-    .cover-screen.hidden {
-      display: none !important;
-    }
-
+    .cover-screen.hidden { display: none !important; }
     .dim-overlay {
       position: fixed;
       inset: 0;
@@ -120,14 +116,8 @@
       opacity: 0;
       transition: opacity 0.3s ease, background 0.3s ease;
     }
-    .dim-overlay.warn {
-      background: rgba(0, 0, 0, 0.45);
-      opacity: 1;
-    }
-    .dim-overlay.bad {
-      background: rgba(0, 0, 0, 0.86);
-      opacity: 1;
-    }
+    .dim-overlay.warn { background: rgba(0, 0, 0, 0.35); opacity: 1; }
+    .dim-overlay.bad { background: rgba(0, 0, 0, 0.85); opacity: 1; }
     .dim-card {
       background: rgba(15, 23, 42, 0.95);
       border: 2px solid var(--danger);
@@ -140,20 +130,9 @@
       border-color: var(--warn);
       box-shadow: 0 0 30px rgba(245, 158, 11, 0.4);
     }
-    .dim-title {
-      font-size: 20px;
-      font-weight: 800;
-      color: #f87171;
-      margin-bottom: 6px;
-    }
-    .dim-overlay.warn .dim-title {
-      color: #fbbf24;
-    }
-    .dim-desc {
-      font-size: 13.5px;
-      color: #e2e8f0;
-    }
-
+    .dim-title { font-size: 20px; font-weight: 800; color: #f87171; margin-bottom: 6px; }
+    .dim-overlay.warn .dim-title { color: #fbbf24; }
+    .dim-desc { font-size: 13.5px; color: #e2e8f0; }
     .status-bar {
       display: flex;
       align-items: center;
@@ -164,18 +143,8 @@
       border-radius: 12px;
       font-size: 13px;
     }
-    .status-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 600;
-    }
-    .dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #64748b;
-    }
+    .status-left { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #64748b; }
     .dot.good { background: var(--neon); box-shadow: 0 0 8px var(--neon); }
     .dot.warn { background: var(--warn); box-shadow: 0 0 8px var(--warn); }
     .dot.bad { background: var(--danger); box-shadow: 0 0 8px var(--danger); }
@@ -198,7 +167,6 @@
       line-height: 1.45;
     }
     .msg-box.show { display: block; }
-
     .cam-row {
       display: none;
       align-items: center;
@@ -220,12 +188,7 @@
       outline: none;
     }
     select { flex: 1; }
-
-    .btn-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
+    .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     button {
       border: none;
       border-radius: 12px;
@@ -245,17 +208,8 @@
       color: #ffffff;
       font-size: 15px;
     }
-    .btn-cal {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .btn-pip {
-      background: rgba(74, 222, 128, 0.15);
-      color: var(--neon);
-      border: 1px solid rgba(74, 222, 128, 0.45);
-    }
-
+    .btn-cal { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    .btn-pip { background: rgba(74, 222, 128, 0.15); color: var(--neon); border: 1px solid rgba(74, 222, 128, 0.45); }
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
@@ -273,61 +227,18 @@
       font-weight: 700;
       color: var(--muted);
     }
-    .mode-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-    .mode-btn {
-      padding: 9px 6px;
-      font-size: 12px;
-      background: #090d16;
-      color: var(--muted);
-      border: 1px solid var(--border);
-    }
-    .mode-btn.active {
-      background: rgba(56, 189, 248, 0.16);
-      color: var(--accent);
-      border-color: var(--accent);
-    }
-    .app-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-    }
-    .app-btn {
-      padding: 9px 6px;
-      font-size: 12px;
-      background: #090d16;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .url-row {
-      display: flex;
-      gap: 6px;
-    }
+    .mode-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .mode-btn { padding: 9px 6px; font-size: 12px; background: #090d16; color: var(--muted); border: 1px solid var(--border); }
+    .mode-btn.active { background: rgba(56, 189, 248, 0.16); color: var(--accent); border-color: var(--accent); }
+    .app-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .app-btn { padding: 9px 6px; font-size: 12px; background: #090d16; color: var(--text); border: 1px solid var(--border); }
+    .url-row { display: flex; gap: 6px; }
     .url-row input { flex: 1; }
-    .url-row button {
-      padding: 8px 14px;
-      font-size: 12px;
-      background: var(--accent);
-      color: #090d16;
-    }
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-    .stat-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-      text-align: center;
-    }
+    .url-row button { padding: 8px 14px; font-size: 12px; background: var(--accent); color: #090d16; }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px; text-align: center; }
     .stat-title { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
     .stat-num { font-size: 16px; font-weight: 800; }
-
     @media (max-width: 480px) {
       .viewer-box { aspect-ratio: 4 / 3; }
       .app-grid { grid-template-columns: repeat(2, 1fr); }
@@ -349,7 +260,7 @@
         <span class="brand-dot"></span>
         <span>FocusGuard AI</span>
       </div>
-      <span class="badge">모션·비전 트래커 활성</span>
+      <span class="badge">안정화 비전 트래커</span>
     </header>
 
     <div class="viewer-box">
@@ -357,7 +268,7 @@
       <div id="coverScreen" class="cover-screen">
         <div style="font-size: 32px;">📷</div>
         <div style="font-size: 14px; font-weight: 700;">아래 [자세 감지 시작하기] 버튼을 눌러주세요</div>
-        <div style="font-size: 12px; color: var(--muted);">바른 자세로 앉은 뒤 [바른 자세 영점]을 누르면 정확도가 더욱 높아집니다</div>
+        <div style="font-size: 12px; color: var(--muted);">편안한 바른 자세로 앉은 뒤 [바른 자세 영점]을 눌러 기준을 맞춰주세요</div>
       </div>
     </div>
 
@@ -477,6 +388,7 @@
       let lastBeep = 0;
       let seconds = 0;
       let prevTime = Date.now();
+      let warmupFrames = 0;
 
       let headX = 0.5;
       let headY = 0.35;
@@ -491,9 +403,7 @@
         msgBox.classList.remove('show');
       }
 
-      function pad(n) {
-        return n < 10 ? '0' + n : '' + n;
-      }
+      function pad(n) { return n < 10 ? '0' + n : '' + n; }
 
       function formatClock(s) {
         const h = Math.floor(s / 3600);
@@ -510,15 +420,14 @@
           const osc = ac.createOscillator();
           const gain = ac.createGain();
           osc.frequency.value = 640;
-          gain.gain.value = 0.1;
+          gain.gain.value = 0.08;
           osc.connect(gain);
           gain.connect(ac.destination);
           osc.start();
-          osc.stop(ac.currentTime + 0.2);
+          osc.stop(ac.currentTime + 0.18);
         } catch (e) {}
       }
 
-      // 배경 색상에 영향을 받지 않도록 [움직임 차분 + 상단 피부톤 + 상단 어두운 머리카락 윤곽] 결합 추적
       function trackFacePosition() {
         if (camVideo.videoWidth === 0) return;
         scanCtx.save();
@@ -532,42 +441,31 @@
         let sx = 0, sy = 0, sw = 0;
 
         for (let y = 3; y < 44; y++) {
-          for (let x = 15; x < 65; x++) {
+          for (let x = 16; x < 64; x++) {
             const pIdx = y * 80 + x;
             const i = pIdx * 4;
             const r = data[i], g = data[i + 1], b = data[i + 2];
             const gray = 0.299 * r + 0.587 * g + 0.114 * b;
             currGray[pIdx] = gray;
 
-            // 1. 프레임 간 움직임 감지 (배경은 움직이지 않으므로 가중치 0)
             let motion = 0;
             if (prevFrameGray) {
               const diff = Math.abs(gray - prevFrameGray[pIdx]);
-              if (diff > 10) motion = Math.min(8.0, diff * 0.25);
+              if (diff > 12) motion = Math.min(6.0, diff * 0.2);
             }
 
-            // 2. 엄격한 얼굴 피부톤 조건 (밝은 벽지 오인식 방지)
             const isFaceSkin = (
               r > 85 && g > 45 && b > 30 &&
               r > g * 1.08 && g > b * 1.05 &&
               (r - b) > 22 && (r - b) < 135
             );
-
-            // 3. 상단 머리카락(어두운 영역) 가중치
             const isHairTop = (y < 26 && gray < 65);
-
-            // 중앙 가중치
-            const centerX = 1 - Math.abs(x - 40) / 30;
+            const centerX = 1 - Math.abs(x - 40) / 28;
             let weight = 0;
 
-            if (motion > 0) {
-              weight += motion * (isFaceSkin ? 2.5 : 1.2) * centerX;
-            }
-            if (isFaceSkin) {
-              weight += 1.6 * centerX;
-            } else if (isHairTop) {
-              weight += 0.7 * centerX;
-            }
+            if (motion > 0) weight += motion * (isFaceSkin ? 2.2 : 1.0) * centerX;
+            if (isFaceSkin) weight += 1.8 * centerX;
+            else if (isHairTop) weight += 0.7 * centerX;
 
             if (weight > 0) {
               sx += x * weight;
@@ -582,36 +480,41 @@
         if (sw > 2.0) {
           const nx = (sx / sw) / 80;
           const ny = Math.min(0.76, Math.max(0.14, (sy / sw) / 50));
-          headX += (nx - headX) * 0.35;
-          headY += (ny - headY) * 0.35;
+          // 부드러운 스무딩으로 미세한 흔들림 무시
+          headX += (nx - headX) * 0.18;
+          headY += (ny - headY) * 0.18;
         }
 
-        // 어깨선은 하단 기준점(0.78)과 연동하여 고개 숙임(headY 하강)을 민감하게 반영
         const shoulderY = Math.max(headY + 0.08, Math.min(0.88, 0.52 + headY * 0.42));
         const shoulderW = 0.34;
         currRatio = Math.max(0.08, shoulderY - headY) / shoulderW;
 
-        if (baseRatio === null) {
+        // 처음 25프레임(약 1초) 동안 카메라 노출이 안정화된 뒤 기준점 자동 설정
+        warmupFrames++;
+        if (warmupFrames <= 25 || baseRatio === null) {
           baseRatio = currRatio;
           baseHeadY = headY;
         }
 
         const ratioDrop = (baseRatio - currRatio) / baseRatio;
         const headDrop = Math.max(0, headY - baseHeadY);
-        const combinedDrop = Math.max(ratioDrop, headDrop * 1.85);
+        const combinedDrop = Math.max(ratioDrop, headDrop * 1.35);
 
-        score = Math.round(Math.max(10, Math.min(100, 100 - Math.max(0, combinedDrop * 260))));
+        // 민감도 완화: 8% 이내 미세 움직임은 100점 유지
+        const effectiveDrop = Math.max(0, combinedDrop - 0.08);
+        score = Math.round(Math.max(15, Math.min(100, 100 - effectiveDrop * 165)));
 
-        if (combinedDrop > 0.12 || score < 72) {
+        // 확실하게 고개를 숙였을 때(점수 68점 미만)만 경고 발동
+        if (score < 68) {
           badCount++;
-          state = badCount > 8 ? 'bad' : 'warn';
-          if (badCount === 10 && Date.now() - lastBeep > 5000) {
+          state = badCount > 24 ? 'bad' : 'warn';
+          if (badCount === 26 && Date.now() - lastBeep > 6000) {
             warnTotal++;
             lastBeep = Date.now();
             statWarn.textContent = warnTotal + '회';
             beepSound();
           }
-        } else if (combinedDrop > 0.06 || score < 85) {
+        } else if (score < 82) {
           badCount = Math.max(0, badCount - 1);
           state = 'warn';
         } else {
@@ -676,12 +579,7 @@
         target.arc(nx, ny, 22, 0, Math.PI * 2);
         target.stroke();
 
-        [
-          [nx, ny],
-          [lx, sy],
-          [rx, sy],
-          [mx, sy]
-        ].forEach(function (pt) {
+        [[nx, ny], [lx, sy], [rx, sy], [mx, sy]].forEach(function (pt) {
           target.beginPath();
           target.arc(pt[0], pt[1], 5, 0, Math.PI * 2);
           target.fillStyle = color;
@@ -755,17 +653,14 @@
 
       function loop() {
         if (!running) return;
-
         const now = Date.now();
         if (now - prevTime >= 1000) {
           if (state !== 'bad') seconds++;
           timerText.textContent = '순공 ' + formatClock(seconds);
           prevTime = now;
         }
-
         const w = mainCanvas.width;
         const h = mainCanvas.height;
-
         if (camVideo.videoWidth > 0) {
           ctx.save();
           ctx.scale(-1, 1);
@@ -774,7 +669,6 @@
           trackFacePosition();
           drawHUD(ctx, w, h);
         }
-
         drawPiPFrame();
         requestAnimationFrame(loop);
       }
@@ -807,35 +701,26 @@
       async function initCamera(deviceId) {
         hideNotice();
         preparePiP();
-
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
           showNotice('이 브라우저에서는 카메라 기능을 지원하지 않습니다.');
           return;
         }
-
-        if (stream) {
-          stream.getTracks().forEach(function (t) { t.stop(); });
-        }
-
+        if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
         const constraints = deviceId
           ? { video: { deviceId: { exact: deviceId } }, audio: false }
           : { video: { facingMode: 'user' }, audio: false };
-
         try {
           stream = await navigator.mediaDevices.getUserMedia(constraints);
           camVideo.srcObject = stream;
           await camVideo.play();
-
           baseRatio = null;
           baseHeadY = null;
           prevFrameGray = null;
-
+          warmupFrames = 0;
           coverScreen.classList.add('hidden');
           document.getElementById('btnStart').textContent = '🔄 카메라 다시 연결';
-
           await loadCameraList();
           if (deviceId) camSelect.value = deviceId;
-
           if (!running) {
             running = true;
             prevTime = Date.now();
@@ -848,86 +733,4 @@
         }
       }
 
-      function openPiP() {
-        hideNotice();
-        preparePiP();
-        try {
-          if (pipVideo.webkitSupportsPresentationMode && typeof pipVideo.webkitSetPresentationMode === 'function') {
-            const mode = pipVideo.webkitPresentationMode === 'picture-in-picture' ? 'inline' : 'picture-in-picture';
-            pipVideo.webkitSetPresentationMode(mode);
-          } else if (document.pictureInPictureElement) {
-            document.exitPictureInPicture();
-          } else if (pipVideo.requestPictureInPicture) {
-            pipVideo.requestPictureInPicture().catch(function () {
-              showNotice('⚠️ 먼저 [자세 감지 시작하기]를 누른 뒤 다시 시도해 주세요.');
-            });
-          } else {
-            showNotice('아이패드 상단 [•••] 버튼에서 Split View(화면 분할)를 사용해 주세요.');
-          }
-        } catch (e) {
-          showNotice('⚠️ PiP 창을 열 수 없습니다. 먼저 [자세 감지 시작하기]를 눌러 주세요.');
-        }
-      }
-
-      document.getElementById('btnStart').addEventListener('click', function () {
-        initCamera(null);
-      });
-
-      camSelect.addEventListener('change', function (e) {
-        initCamera(e.target.value);
-      });
-
-      document.getElementById('btnCalibrate').addEventListener('click', function () {
-        baseRatio = currRatio;
-        baseHeadY = headY;
-        badCount = 0;
-        state = 'good';
-        dimOverlay.className = 'dim-overlay';
-        statusLabel.textContent = '🎯 현재 자세를 바른 자세 영점으로 저장했습니다!';
-      });
-
-      document.getElementById('btnPip').addEventListener('click', openPiP);
-
-      document.querySelectorAll('.mode-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          document.querySelectorAll('.mode-btn').forEach(function (b) { b.classList.remove('active'); });
-          btn.classList.add('active');
-          pipMode = btn.getAttribute('data-mode');
-          modeLabel.textContent = '선택: ' + btn.textContent.replace(/^[^\s]+\s/, '');
-          drawPiPFrame();
-        });
-      });
-
-      document.querySelectorAll('.app-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          openPiP();
-          const scheme = btn.getAttribute('data-scheme');
-          const url = btn.getAttribute('data-url');
-          setTimeout(function () {
-            if (scheme.indexOf('http') === 0) {
-              window.open(scheme, '_blank');
-            } else {
-              window.location.href = scheme;
-              setTimeout(function () {
-                if (!document.hidden) window.open(url, '_blank');
-              }, 1200);
-            }
-          }, 300);
-        });
-      });
-
-      document.getElementById('btnGoUrl').addEventListener('click', function () {
-        let val = document.getElementById('inputUrl').value.trim();
-        if (!val) return;
-        if (!/^https?:\/\//i.test(val)) val = 'https://' + val;
-        openPiP();
-        setTimeout(function () {
-          window.open(val, '_blank');
-        }, 300);
-      });
-
-      drawPiPFrame();
-    })();
-  </script>
-</body>
-</html>
+      function openPiP()
